@@ -1,0 +1,171 @@
+{
+ "text_behind_subject": {
+  "name": "Text behind the subject",
+  "spot": "A big word sits behind the person's head or body while the person stays in front.",
+  "ae": [
+   "Duplicate the footage layer. On the top copy use Roto Brush 3 (double-click layer, Alt-paint the person, Propagate, Freeze).",
+   "Put the text layer between the two footage layers.",
+   "Refine Edge on the roto: Feather 2-4, Shift Edge -5%, Reduce Chatter 40% to stop hair flicker.",
+   "Text: heavy sans (e.g. Poppins Black 900), tracking -30, centred across the head-top line."
+  ],
+  "resolve": [
+   "Fusion page: MediaIn -> Magic Mask (Person, Better quality) -> Merge text in between background and masked foreground.",
+   "Magic Mask: Refine Range 0.1, Consistency 0.3 for stable hair."
+  ],
+  "capcut": [
+   "Duplicate clip on track 2, apply Remove Background (auto cutout) to the top copy, place the Text track between the two clips."
+  ],
+  "free_code": "MediaPipe selfie_multiclass segmenter per frame, temporal blend 0.65/0.35, composite plate -> text -> plate*matte."
+ },
+ "word_by_word_captions": {
+  "name": "One-word captions on beat",
+  "spot": "A single word changes every 0.2-0.4 s, synced to speech.",
+  "ae": [
+   "Transcribe (Premiere Speech-to-Text or free Whisper), export SRT with word timing.",
+   "Use one Text layer with Source Text keyframes per word (hold keyframes), or the free 'Subtitle Pro'-style workflow: one layer per word, trimmed to its word duration.",
+   "Pop-in: Scale 90% -> 100% over 3 frames, Easy Ease Out."
+  ],
+  "resolve": [
+   "Fairlight/Edit: Create Subtitles from Audio -> set Max Characters per line to the word length so each line is one word -> style with Text+."
+  ],
+  "capcut": [
+   "Auto captions -> Template 'single word' -> font Poppins Bold 700, size so the word is ~9% of frame width per letter."
+  ],
+  "free_code": "Local ASR word timestamps (Parakeet/Whisper), render one word per interval."
+ },
+ "keyword_blur_in": {
+  "name": "Keyword blur-in / blur-out",
+  "spot": "Big keyword appears from a soft blur and slight scale-down, leaves by blurring away.",
+  "ae": [
+   "Text layer: Gaussian Blur keyframes: Blurriness 40 -> 0 over 6 frames (Easy Ease Out).",
+   "Scale 112% -> 100% same 6 frames. Opacity 0 -> 100 over 3 frames.",
+   "Out: Blurriness 0 -> 30 and Opacity -> 0 over 6 frames."
+  ],
+  "resolve": [
+   "Text+ in Fusion: Blur node keyframed 0.04 -> 0, Transform size 1.12 -> 1."
+  ],
+  "capcut": [
+   "Text animation In: 'Blur' (0.2 s); Out: 'Blur' (0.2 s)."
+  ],
+  "free_code": "ctx.filter = blur((1-v)*14px), scale lerp(1.12,1,v)."
+ },
+ "whip_blur_transition": {
+  "name": "Whip blur transition",
+  "spot": "A few frames of strong directional blur hide a cut.",
+  "ae": [
+   "Adjustment layer over the cut, 8 frames long. Directional Blur: Direction 0 or 90, Blur Length 0 -> 120 -> 0 (peak on the cut).",
+   "Optional Transform: Position offset 40 px in the blur direction, Motion Blur on, Shutter Angle 360."
+  ],
+  "resolve": [
+   "Effects: Video Transitions -> Blur Dissolve, or Fusion Directional Blur keyframed across the cut."
+  ],
+  "capcut": [
+   "Transition 'Blur' or 'Pull in' at 0.3 s on the cut."
+  ],
+  "free_code": "blur peak 26px over +/-0.17 s with a small offset in the motion direction."
+ },
+ "punch_in_zoom": {
+  "name": "Punch-in zoom on emphasis",
+  "spot": "Footage scales up 4-8% fast when a keyword lands, then eases back.",
+  "ae": [
+   "Scale 100 -> 105% over 6 frames (Easy Ease Out, Influence 80%), hold, then back over 1 s."
+  ],
+  "resolve": [
+   "Inspector Zoom keyframes 1.0 -> 1.05."
+  ],
+  "capcut": [
+   "Keyframes on Scale 100 -> 105 or Animation 'Zoom In' (short)."
+  ],
+  "free_code": "punch = 1 + 0.045*easeOut(0..0.25s) * (1 - ease(0.25..1.2s))."
+ },
+ "glass_card_ui": {
+  "name": "Frosted glass UI card",
+  "spot": "Translucent card blurs the footage behind it, white hairline border, small UI rows.",
+  "ae": [
+   "Adjustment layer with a rounded-rectangle mask (Roundness 18): Fast Box Blur 14, Exposure +0.15.",
+   "Shape layer same size: Fill white 22%, Stroke white 1.5 px at 55%.",
+   "Text rows (Poppins 600/700). Rows appear with Opacity + Position Y 10 px over 6 frames."
+  ],
+  "resolve": [
+   "Fusion: Rectangle mask (corner radius) -> Blur 14 on a copy of the footage -> Merge with Background + white 22% overlay."
+  ],
+  "capcut": [
+   "Overlay a duplicate clip with Mask (rectangle, rounded) + Blur 20, add a white rectangle sticker at 20% opacity, add text."
+  ],
+  "free_code": "clip rounded rect, filter blur(14px) brightness(1.08), fill white .22, stroke white .55."
+ },
+ "before_after_layout": {
+  "name": "Before/after card layout",
+  "spot": "Raw clip in black and white on a tilted card behind, edited clip on a front card, labels and a CTA below.",
+  "ae": [
+   "Comp 1080x1920, grey radial background (#D6D8D5 centre -> #C4C6C3 edge).",
+   "Pre-comp the raw clip, Tint 100% (black and white), place at 68% scale, rotation -8 deg, drop shadow (opacity 30%, softness 60).",
+   "Pre-comp the edit at 1015 px tall, rounded corners via a mask (Roundness 26), Drop Shadow.",
+   "Label tabs: black rounded rectangles + white Inter Tight Bold."
+  ],
+  "resolve": [
+   "Fusion or Edit: two Transform layers + Corner Radius (Resolve 19+ has Cropping softness/corner radius in Inspector)."
+  ],
+  "capcut": [
+   "Canvas grey, add raw clip as overlay with filter B&W, rotate -8, add edited clip as second overlay with Mask rounded rectangle."
+  ],
+  "free_code": "canvas 2D: draw rotated rounded-clip cards with shadowBlur 50-60."
+ },
+ "metal_product_3d": {
+  "name": "3D metal product (card) shots",
+  "spot": "Real 3D object, brushed metal, embossed print, studio strip lights, macro camera moves, DOF.",
+  "blender": [
+   "Model: plane 85.6x54 mm, Solidify 0.8 mm, Bevel 0.2 mm (3 segments), Shade Smooth.",
+   "Material: Principled BSDF Metallic 1, Roughness 0.3, Anisotropic 0.5 with tangent from a radial UV (spun metal). Print as Image Texture into Base Colour; set Metallic 0 where printed. Embossing: Bump node from the logo height map (Strength 0.4).",
+   "Lights: black world, 2-3 long Area lights (Rectangle 4x0.3 m, 300-800 W) as reflection strips; animate their position for sweeps.",
+   "Camera: 50-85 mm, DOF on (f/2.8 to f/5.6), keyframe macro moves; Motion Blur on.",
+   "Render Cycles 128 samples + denoise, or EEVEE for previews."
+  ],
+  "ae": [
+   "Element 3D or Cinema 4D Lite for the card; Optical Flares for glints (paid). Free route is Blender."
+  ],
+  "free_code": "three.js: ExtrudeGeometry + MeshPhysicalMaterial (anisotropyMap, metalnessMap), PMREM softbox room, BokehPass, 120 fps + tmix for blur. Cameras solved with posesolve.py / silhouette fit."
+ },
+ "inflated_letters": {
+  "name": "Inflated / jelly 3D letters",
+  "spot": "Puffy glossy letters with a rim tube and a soft pale face, squash-and-stretch on landing.",
+  "blender": [
+   "Text object, Extrude 0.1, Bevel Depth 0.08 (round), Convert to Mesh, Remesh (Voxel 0.01) + Cloth sim with Pressure 6 for the inflate look, or Geometry Nodes 'Inflate'.",
+   "Material: Principled, Base #BFFF00, Roughness 0.25, Coat 1, Subsurface 0.1."
+  ],
+  "ae": [
+   "Free-ish: Bevel Alpha + CC Glass on text, or 3D Layer with Cinema 4D renderer (Bevel Style Convex, Depth 40, Hole Bevel)."
+  ],
+  "free_code": "distance field height map + Blinn shading in canvas (jelly() in ref-06)."
+ },
+ "pixel_dissolve": {
+  "name": "Pixel block dissolve",
+  "spot": "Content breaks into square blocks that switch off randomly.",
+  "ae": [
+   "Effect: Card Dissolve or 'Block Dissolve' (Transition): Transition Completion 0 -> 100 over 10 frames, Block Width/Height 24, Feather 0."
+  ],
+  "resolve": [
+   "Fusion: Pixelate + random mask, or OpenFX 'Block Glitch'."
+  ],
+  "capcut": [
+   "Transition 'Pixelate' or effect 'Mosaic'."
+  ],
+  "free_code": "hash per 24px block, cover blocks where hash < progress."
+ },
+ "ai_generated_footage": {
+  "name": "AI-generated footage (Sora, Veo, Kling, Runway, Pika)",
+  "spot": "Signs: text that turns to gibberish, hands or fingers that merge, objects that morph between frames, physics that drift (hair, water, cloth), perfect but 'waxy' skin, shot length near 5/8/10 s per clip, generator watermark or C2PA 'AI generated' label in the file or on the platform.",
+  "ae": [
+   "Cannot be rebuilt frame-exactly. Route A: regenerate with a video model using a reconstructed prompt per shot (subject, action, setting, lens/camera move, lighting, style, duration), then edit and grade in AE/Resolve.",
+   "Route B: rebuild the shot traditionally (stock footage or 3D in Blender) where the AI shot shows something filmable.",
+   "Use mvr analyze to cut the video into shots first; one prompt per shot; match aspect ratio and duration."
+  ],
+  "resolve": [
+   "Edit the regenerated shots on the measured cut times; match grade with Color Match on the reference stills."
+  ],
+  "blender": [
+   "For product or abstract AI shots, a Blender rebuild is often closer and fully controllable."
+  ],
+  "free_code": "Prompt template per shot: '[shot type, lens] of [subject] [action] in [setting], [camera move], [lighting], [style/grade], [duration] s, [aspect]'. Fill it from the rest-frame still and the motion curve."
+ }
+}
