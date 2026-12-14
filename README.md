@@ -21,25 +21,25 @@ Each demo is the **original on the left** and the **rebuild on the right**. Noth
 
 ### 1. Story-driven brand film → rebuilt in code
 
-<img src="assets/demos/blue-line-film.gif" width="100%" alt="Blue line film: original left, rebuild right">
+<img src="assets/demos/blue-line-film.webp" width="100%" alt="Blue line film: original left, rebuild right">
 
 > A 44-second film built on one idea: a single **blue line** that keeps changing meaning. It's a heartbeat, a leaf vein, a thread tying a story together, an ECG, and a meridian on a body. Every scene is rebuilt: dotted (stipple) portraits, an editorial grid, ASCII and pixel-dissolve looks, and type timed to the voiceover word by word.
 
 ### 2. Kinetic type reel → rebuilt in code
 
-<img src="assets/demos/kinetic-2d.gif" width="100%" alt="Kinetic type reel: original left, rebuild right">
+<img src="assets/demos/kinetic-2d.webp" width="100%" alt="Kinetic type reel: original left, rebuild right">
 
 > 7 scenes, 20 seconds, every cut on the same frame as the original. The puffy jelly "2D" letters, the colour-cycling 3D "make", the pixel dissolves and the typing search bar are all generated in code.
 
 ### 3. 3D product film → rebuilt in real 3D
 
-<img src="assets/demos/product-3d.gif" width="60%" alt="3D metal card film: original left, rebuild right">
+<img src="assets/demos/product-3d.webp" width="60%" alt="3D metal card film: original left, rebuild right">
 
 > A metal card with brushed spun-metal, raised lettering, studio light sweeps, depth of field and motion blur. The camera angles weren't guessed: they were **solved from the original frames**.
 
 ### 4. Edit on real footage → rebuilt on free stock
 
-<img src="assets/demos/footage-edit.gif" width="60%" alt="Before/after talking-head edit: original left, rebuild right">
+<img src="assets/demos/footage-edit.webp" width="60%" alt="Before/after talking-head edit: original left, rebuild right">
 
 > A viral before/after realtor edit: **text behind the person**, one-word captions, 12 colour-coded keywords, blur transitions, a glass UI card and a clickable call to action. The creator's raw clip isn't public, so free footage stands in, and the person is cut out on every frame automatically.
 
